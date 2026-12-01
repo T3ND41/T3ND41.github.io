@@ -233,9 +233,12 @@ section.tight{padding:48px 0}
     linear-gradient(to top, rgba(9,14,11,.55) 0%, transparent 36%);
 }
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%;filter:saturate(1.08) contrast(1.02)}
+/* looping hero video layered over the responsive picture backdrop; ::after gradient and .hero-inner stay above it via paint order */
+.hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%;filter:saturate(1.08) contrast(1.02);pointer-events:none;background:transparent}
 @media (max-width:700px){
   /* the narrow crop already centres the three workers */
   .hero-bg{object-position:52% 38%}
+  .hero .hero-video{object-position:52% 38%}
   .hero::after{
     background:
       linear-gradient(180deg, rgba(9,14,11,.62) 0%, rgba(9,14,11,.40) 38%,

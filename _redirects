@@ -1,0 +1,35 @@
+# Hanekom Innovations - stop serving internal and development files
+# Cloudflare Pages reads this file from the repository ROOT (next to
+# index.html). First matching rule wins. Each rule serves a real 404 so
+# crawlers and attackers learn nothing from your repo internals.
+#
+# Verified 2026-11-23: all of these were publicly served with HTTP 200
+# before this file (full-schema.sql, Code.gs, audit notes, test scripts,
+# config.toml, package-lock.json).
+#
+# NOTE: the portfolio/ site itself stays public (intentional); only its
+# .md documents are blocked by the /*.md rule below.
+
+/supabase/*          /404.html 404
+/scripts/*           /404.html 404
+/audit/*             /404.html 404
+/tools/*             /404.html 404
+/google-drive/*      /404.html 404
+/tests/*             /404.html 404
+/design-qa.md        /404.html 404
+/package.json        /404.html 404
+/package-lock.json   /404.html 404
+/vite.config.js      /404.html 404
+
+# Extension sweep (best-effort; the directory rules above already cover
+# every known sensitive path). After deploying, verify with:
+#   curl -s -o /dev/null -w '%{http_code}' https://hanekom.co.zm/supabase/full-schema.sql
+# Expected: 404.
+/*.md                /404.html 404
+/*.sql               /404.html 404
+/*.toml              /404.html 404
+/*.gs                /404.html 404
+/*.cjs               /404.html 404
+/*.py                /404.html 404
+/*.jar               /404.html 404
+/*.class             /404.html 404

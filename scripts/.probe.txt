@@ -1,0 +1,6 @@
+PROBE v1
+L1: a[href*="wa.me"]
+L2: a[href]
+L3: target.closest('a[href*="wa.me"]')
+L4: [href] [height] [home]
+END

@@ -25,9 +25,6 @@ for f in sorted(glob.glob("*.html")):
     open(f, "w", encoding="utf-8").write(s)
     changed.append(f)
 print(f"replaced Brian WhatsApp links in {len(changed)} pages")
-if not changed and "Opening Sales enquiries on WhatsApp in" in open("404.html", encoding="utf-8").read():
-    print("already patched - nothing to do")
-    sys.exit(0)
 
 # ---- 404.html: path-aware redirect -------------------------------
 p = "404.html"
@@ -64,6 +61,33 @@ if "Opening Sales enquiries on WhatsApp in" not in html:
     html = html.replace("</main>", script, 1)
     open(p, "w", encoding="utf-8").write(html)
     print("404.html patched")
+
+# ---- gate: intercept clicks on any remaining Brian wa.me links ---------
+# Covers pages still served from browser/CDN cache with the old href: any
+# click on a wa.me/260975956570 anchor opens /brian-whatsapp instead (real
+# 404, then the redirect above sends the visitor to Sales enquiries).
+p = "assets/js/whatsapp-gate.js"
+g = open(p, encoding="utf-8").read()
+if "wa.me/260975956570" not in g:
+    import re
+    m = re.search(r"(\n    var a = target\.closest\('a\[href\*=\"wa\.me\"\]'\);\n    if \(!a\) return;\n)", g)
+    assert m, "gate click handler anchor not found"
+    insert = m.group(1) + """    /* Brian's personal WhatsApp is disconnected from the site. Any link that
+       still points at it (e.g. a page cached before the change) goes to
+       /brian-whatsapp instead: a real 404 page that redirects visitors to
+       the Sales enquiries WhatsApp (+260 954 263 566). */
+    var rawHref = a.getAttribute('href') || '';
+    if (rawHref.indexOf('wa.me/260975956570') > -1) {
+      event.preventDefault();
+      event.stopPropagation();
+      try { window.open('/brian-whatsapp', '_blank', 'noopener'); }
+      catch (e) { location.href = '/brian-whatsapp'; }
+      return;
+    }
+"""
+    g = g.replace(m.group(1), insert, 1)
+    open(p, "w", encoding="utf-8").write(g)
+    print("gate intercept added")
 
 # ---- test expectations ---------------------------------------------
 p = "scripts/test-site-links.cjs"

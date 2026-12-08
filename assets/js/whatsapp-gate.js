@@ -454,6 +454,18 @@
     if (!target || !target.closest) return;
     var a = target.closest('a[href*="wa.me"]');
     if (!a) return;
+    /* Brian's personal WhatsApp is disconnected from the site. Any link that
+       still points at it (e.g. a page cached before the change) goes to
+       /brian-whatsapp instead: a real 404 page that redirects visitors to
+       the Sales enquiries WhatsApp (+260 954 263 566). */
+    var rawHref = a.getAttribute('href') || '';
+    if (rawHref.indexOf('wa.me/260975956570') > -1) {
+      event.preventDefault();
+      event.stopPropagation();
+      try { window.open('/brian-whatsapp', '_blank', 'noopener'); }
+      catch (e) { location.href = '/brian-whatsapp'; }
+      return;
+    }
     var api = profileApi();
     var p = api ? api.get() : null;
     if (p) {

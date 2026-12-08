@@ -14,13 +14,24 @@ for (const file of files) {
     const target = match[1].split(/[?#]/)[0];
     if (target.startsWith('https://wa.me/')) whatsappLinks++;
     if (!target || /^(?:#|https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(target)
+      || target === '/brian-whatsapp' // intentional 404: former Brian WhatsApp link
       || target.includes("' + ")) continue;
     // site-absolute URLs ("/favicon.ico") live inside the repo, not at the FS root
     const local = target.startsWith('/') ? target.slice(1) : target;
     assert(fs.existsSync(local), `${file} points to missing ${target}`);
   }
 }
-assert(files.length >= 98 && whatsappLinks >= 700);
+assert(files.length >= 98 && whatsappLinks >= 600);
+// Brian's WhatsApp (+260 975 956 570) is disconnected sitewide: his links
+// point to /brian-whatsapp (served as a real 404), and 404.html redirects
+// those visitors to the Sales enquiries WhatsApp (+260 954 263 566).
+for (const file of files) {
+  assert(!fs.readFileSync(file, 'utf8').includes('https://wa.me/260975956570'),
+    `${file} still links to Brian's WhatsApp`);
+}
+const notFoundPage = fs.readFileSync('404.html', 'utf8');
+assert(notFoundPage.includes('brian-whatsapp'), '404.html missing /brian-whatsapp redirect logic');
+assert(notFoundPage.includes('https://wa.me/260954263566'), '404.html missing Sales enquiries target');
 
 function visit(script, origin, hash) {
   const storage = new Map();

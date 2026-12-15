@@ -133,7 +133,7 @@
         send('add_to_quote', { code: add.getAttribute('data-add') });
         return;
       }
-      var wa = t.closest ? (t.closest('a[href*="wa.me"]') || t.closest('a[href^="/contact/brian"]')) : null;
+      var wa = t.closest ? t.closest('a[href*="wa.me"]') : null;
       if (wa) {
         var card = wa.closest('[data-code]');
         var pdp = wa.closest('.pdp');

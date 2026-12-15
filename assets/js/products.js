@@ -29,7 +29,7 @@ window.HANEKOM_PRODUCTS = [
   { code:'P01', name:'Impressions 65/35 Conti Suit', variant:'All Colours', cat:'workwear', brand:'Impressions',
     desc:'Durable everyday two-piece workwear for industrial teams, with colour options for role or company identification.',
     tag:'Workwear | Colour options', spec:'Model / options: confirm on quote', img:'P01' },
-  { code:'P03', name:'Green Worksuit', variant:'100% Polyester', cat:'workwear', brand:'Hanekom',
+  { code:'P03', name:'100% POLYESTER WORKSUIT', variant:'Two-piece', cat:'workwear', brand:'Hanekom',
     desc:'Lightweight two-piece workwear suited to general duties, housekeeping and warm working conditions.',
     tag:'Lightweight workwear', spec:'Model / options: confirm on quote', img:'P03' },
   { code:'P04', name:'Javlin Acid Resistant Worksuit', variant:'', cat:'workwear', brand:'Javlin',

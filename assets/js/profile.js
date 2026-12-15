@@ -116,7 +116,7 @@
   function validate(data) {
     var name = cleanValue(data && data.full_name, FIELDS[0]);
     if (nameProblem_(name)) {
-      return { field: FIELDS[0].input, message: 'Please enter your full name \u2014 first and last name, letters only (e.g. Brian Mwansa).' };
+      return { field: FIELDS[0].input, message: 'Please enter your full name \u2014 first and last name, letters only (e.g. Chanda Mwansa).' };
     }
     var company = cleanValue(data && data.company_name, FIELDS[1]);
     if (company.length < 2 || letters_(company) < 2 || junkWord_(company)) {

@@ -387,7 +387,7 @@
      order the form asks for them: name, company, number, email, address. */
   function contactFieldProblem_(data) {
     if (nameProblem_(data.full_name)) {
-      return { id: 'name', message: 'Please enter your full name \u2014 first and last name, letters only (e.g. Brian Mwansa).' };
+      return { id: 'name', message: 'Please enter your full name \u2014 first and last name, letters only (e.g. Chanda Mwansa).' };
     }
     if (String(data.company_name || '').trim().length < 2 || letters_(data.company_name) < 2 ||
         junkWord_(data.company_name)) {

@@ -60,9 +60,6 @@
   function signedHref(a, p) {
     var raw = a.getAttribute('href') || '';
     if (raw.indexOf('data-hn-signed') > -1 || a.getAttribute('data-hn-signed') === '1') return raw;
-    /* Hand-off path: not a wa.me URL, no message text to stamp - the saved
-       details travel with the visitor via the hand-off page. */
-    if (raw.indexOf('/contact/brian') === 0) return raw;
     var match = /[?&]text=([^&]*)/.exec(raw);
     var base = '';
     if (match) {
@@ -204,7 +201,7 @@
 
   var FIELD_ORDER = ['hn-gate-name', 'hn-gate-company', 'hn-gate-phone', 'hn-gate-email', 'hn-gate-address'];
   var FIELD_META = {
-    'hn-gate-name':    { key: 'full_name',    label: 'Contact name',    type: 'text',  auto: 'name',           ph: 'e.g. Brian Mwansa' },
+    'hn-gate-name':    { key: 'full_name',    label: 'Contact name',    type: 'text',  auto: 'name',           ph: 'e.g. Chanda Mwansa' },
     'hn-gate-company': { key: 'company_name', label: 'Company name',    type: 'text',  auto: 'organization',   ph: 'e.g. Mopani Copper Mines' },
     'hn-gate-phone':   { key: 'phone',        label: 'Contact number',  type: 'tel',   auto: 'tel',            ph: '+260 954 263 566' },
     'hn-gate-email':   { key: 'email',        label: 'Business email',  type: 'email', auto: 'email',          ph: 'purchasing@yourcompany.co.zm' },
@@ -455,7 +452,7 @@
   document.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
-    var a = target.closest('a[href*="wa.me"]') || target.closest('a[href^="/contact/brian"]');
+    var a = target.closest('a[href*="wa.me"]');
     if (!a) return;
     var api = profileApi();
     var p = api ? api.get() : null;

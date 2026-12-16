@@ -309,6 +309,12 @@ window.HANEKOM_VIEWS = {
     { key: 'left',  label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
   ],
+  'P02': [
+    { key: 'front', label: 'Front view' },
+    { key: 'back',  label: 'Back view' },
+    { key: 'left',  label: 'Left side view' },
+    { key: 'right', label: 'Right side view' }
+  ],
   'P03': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },

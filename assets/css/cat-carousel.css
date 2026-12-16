@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Hanekom — catalogue category sections (products page browse mode, 2026-12)
+   The 16 category carousels stack vertically; every shelf itself is powered
+   by the existing .shelf-wrap / .product-grid.shelf system in style.css.
+   Tokens match style.css. Loaded by products.html only.
+   ========================================================================== */
+
+.cat-stack{display:flex;flex-direction:column;gap:3rem}
+
+.cat-sec{scroll-margin-top:96px} /* deep links (#cat=workwear) clear the header */
+.cat-head{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.cat-head h2{margin:0}
+.cat-head p{margin:0;color:var(--text-2);font-size:.93rem;max-width:64ch}
+
+/* shelves inside sections bleed to the viewport edges like the homepage rows */
+.cat-sec .shelf-wrap{--gutter:24px}
+@media (max-width:700px){.cat-sec .shelf-wrap{--gutter:16px}}
+@media (max-width:360px){.cat-sec .shelf-wrap{--gutter:12px}}
+
+/* a filtered-down section (one category chip pressed) sits a touch tighter */
+@media (max-width:700px){.cat-stack{gap:2.4rem}}

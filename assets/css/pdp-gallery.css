@@ -100,3 +100,51 @@ html.pg-lb-lock{overflow:hidden}
   .pg-thumb,.pg-lb-btn,.pg-zoom-hint{transition:none}
 }
 @media print{.pg-lb,.pg-thumbs{display:none!important}}
+
+/* ==========================================================================
+   Site-wide gallery additions (2026-12): main-image arrows, automatic
+   rotation toggle, touch-swipe feedback. Tokens match style.css.
+   ========================================================================== */
+
+/* the gallery chrome is positioned relative to the media block */
+.pdp-media{position:relative}
+
+/* ---------- main-image prev / next arrows (fine-pointer devices) ---------- */
+.pg-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:42px;height:42px;padding:0;border-radius:50%;
+  display:none;align-items:center;justify-content:center;cursor:pointer;
+  background:rgba(13,19,16,.72);color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+  transition:border-color var(--motion-half) var(--ease),color var(--motion-half) var(--ease),transform var(--motion-half) var(--ease);
+}
+@media (hover:hover) and (pointer:fine){.pdp-media .pg-nav{display:flex}}
+.pg-nav:hover{border-color:var(--green);color:var(--green)}
+.pg-nav:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.pg-nav:active{transform:translateY(-50%) scale(.92)}
+.pg-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pg-nav-prev{left:10px}
+.pg-nav-next{right:10px}
+
+/* ---------- automatic rotation toggle ---------- */
+.pg-rot{
+  position:absolute;left:14px;bottom:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.34rem .7rem;border-radius:999px;cursor:pointer;
+  background:rgba(13,19,16,.78);color:#E6EDE7;
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  border:1px solid rgba(255,255,255,.18);
+  transition:border-color var(--motion-half) var(--ease),color var(--motion-half) var(--ease);
+}
+.pg-rot:hover{border-color:var(--green);color:var(--green)}
+.pg-rot:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.pg-rot[aria-pressed="false"]{opacity:.72}
+.pg-rot svg{flex:none}
+
+/* ---------- touch-swipe behaviour ---------- */
+/* horizontal gestures belong to the gallery, vertical ones to the page */
+.pdp-media .pg-stage{touch-action:pan-y}
+.pdp-media .pg-stage img{transition:transform .32s var(--ease),opacity .28s var(--ease)}
+.pdp-media .pg-stage.is-swiping img{transition:none}
+.pdp-media .pg-stage.is-swiping{cursor:grabbing}
+img.pg-swap{opacity:0}

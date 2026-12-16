@@ -467,19 +467,55 @@
       return searchScore(p, state.q) >= .6;
     }
 
+    /* Category section markup — identical to the pre-rendered structure in
+       products.html so crawlers, no-JS visitors and JS re-renders agree.
+       Each category gets its own independent horizontal shelf carousel. */
+    var SHELF_PREV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+    var SHELF_NEXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    var SHELF_AUTO_MS = '5000';
+
+    function sectionFor(c, list) {
+      return '' +
+        '<section class="cat-sec" data-cat="' + c.id + '">' +
+          '<header class="cat-head"><h2>' + esc(c.name) + '</h2>' +
+          (c.blurb ? '<p>' + esc(c.blurb) + '</p>' : '') + '</header>' +
+          '<div class="shelf-wrap" data-auto="' + SHELF_AUTO_MS + '">' +
+            '<button type="button" class="shelf-btn shelf-prev" aria-label="Scroll ' + esc(c.name) + ' products left">' + SHELF_PREV_SVG + '</button>' +
+            '<div class="product-grid shelf" role="region" tabindex="0" aria-label="' + esc(c.name) + ' products - scroll the items left or right">' +
+              list.map(card).join('') +
+            '</div>' +
+            '<button type="button" class="shelf-btn shelf-next" aria-label="Scroll ' + esc(c.name) + ' products right">' + SHELF_NEXT_SVG + '</button>' +
+          '</div>' +
+        '</section>';
+    }
+
     function render() {
       var list = products.filter(matches);
-      if (state.q) {
-        list.sort(function (a, b) { return searchScore(b, state.q) - searchScore(a, state.q); });
-        grid.setAttribute('aria-label', 'Products matching ' + state.q + ', most relevant first');
-      } else {
-        grid.removeAttribute('aria-label');
-      }
       var counter = document.getElementById('result-count');
       if (counter) counter.textContent = list.length + (list.length === 1 ? ' product' : ' products');
-      grid.innerHTML = list.length
-        ? list.map(card).join('')
-        : '';
+
+      if (state.q) {
+        /* search results stay a flat, ranked grid exactly as before */
+        list.sort(function (a, b) { return searchScore(b, state.q) - searchScore(a, state.q); });
+        grid.setAttribute('aria-label', 'Products matching ' + state.q + ', most relevant first');
+        grid.className = 'product-grid';
+        grid.innerHTML = list.length
+          ? list.map(card).join('')
+          : '';
+      } else {
+        /* browse mode: one horizontal carousel per category */
+        grid.removeAttribute('aria-label');
+        grid.className = 'cat-stack';
+        var html = '';
+        cats.forEach(function (c) {
+          if (state.cat !== 'all' && c.id !== state.cat) return;
+          var inCat = list.filter(function (p) { return p.cat === c.id; });
+          if (inCat.length) html += sectionFor(c, inCat);
+        });
+        grid.innerHTML = html;
+        if (window.hanekomInitShelves) window.hanekomInitShelves(grid);
+      }
+
       var empty = document.getElementById('empty');
       if (empty) empty.hidden = list.length > 0;
       var emptyQuery = document.getElementById('empty-query');

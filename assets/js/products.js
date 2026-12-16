@@ -292,3 +292,21 @@ window.HANEKOM_OPTION_SETS = {
     p.opts = names.map(function (n) { return S[n]; }).filter(Boolean);
   });
 })();
+
+/* ---------------------------------------------------------------------------
+   PRODUCT PHOTO VIEWS — which SKUs have more than one catalogue photograph.
+   Maintained by hand whenever new product photography is added: each entry
+   lists the photo keys that exist in assets/cat as {SKU}-{key}-400.webp and
+   {SKU}-{key}-1200.webp, with a human label for the thumbnails and counters.
+   A product page automatically grows the interactive multi-view gallery
+   (swipe, arrows, rotation, zoom lightbox) once its code has 2+ views.
+   Products with a single photograph stay exactly as they are.
+--------------------------------------------------------------------------- */
+window.HANEKOM_VIEWS = {
+  'P03': [
+    { key: 'front', label: 'Front view' },
+    { key: 'back',  label: 'Back view' },
+    { key: 'left',  label: 'Left side view' },
+    { key: 'right', label: 'Right side view' }
+  ]
+};

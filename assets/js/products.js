@@ -32,7 +32,7 @@ window.HANEKOM_PRODUCTS = [
   { code:'P03', name:'100% POLYESTER WORKSUIT', variant:'Two-piece', cat:'workwear', brand:'Hanekom',
     desc:'Lightweight two-piece workwear suited to general duties, housekeeping and warm working conditions.',
     tag:'Lightweight workwear', spec:'Model / options: confirm on quote', img:'P03' },
-  { code:'P04', name:'Javlin Acid Resistant Worksuit', variant:'', cat:'workwear', brand:'Javlin',
+  { code:'P04', name:'Storm Acid Resistant Worksuit', variant:'', cat:'workwear', brand:'Storm',
     desc:'Acid-resistant workwear option for chemical-handling and process environments; confirm the exact supplied model.',
     tag:'Chemical handling', spec:'Representative image — confirm exact item', img:'P04' },
   { code:'P02', name:'D59 Flame & Acid Resistant Worksuit', variant:'', cat:'workwear', brand:'D59',
@@ -316,6 +316,12 @@ window.HANEKOM_VIEWS = {
     { key: 'right', label: 'Right side view' }
   ],
   'P03': [
+    { key: 'front', label: 'Front view' },
+    { key: 'back',  label: 'Back view' },
+    { key: 'left',  label: 'Left side view' },
+    { key: 'right', label: 'Right side view' }
+  ],
+  'P04': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },
     { key: 'left',  label: 'Left side view' },

@@ -43,8 +43,8 @@ window.HANEKOM_PRODUCTS = [
   { code:'P06', name:'Reflective Vest', variant:'Assorted Colours', cat:'hivis', brand:'Hanekom',
     desc:'Cost-effective visibility layer in assorted colours for visitors, crews and general site identification.',
     tag:'High visibility', spec:'Model / options: confirm on quote', img:'P06' },
-  { code:'P05', name:'Reflective Vest', variant:'Lime Green', cat:'hivis', brand:'Hanekom',
-    desc:'Bright lime visibility vest that improves worker conspicuity around vehicles, machinery and low-light work areas.',
+  { code:'P05', name:'Impression Hi-Viz Lime Reflective Vest', variant:'', cat:'hivis', brand:'Impression',
+    desc:'Zip-front hi-viz lime vest with silver reflective shoulder and waist bands and a clear chest ID badge holder.',
     tag:'High visibility', spec:'Model / options: confirm on quote', img:'P05' },
   { code:'P07', name:'WATT Winter Jacket', variant:'', cat:'hivis', brand:'WATT',
     desc:'Insulated outer layer for colder shifts, early starts and exposed outdoor work.',
@@ -326,5 +326,12 @@ window.HANEKOM_VIEWS = {
     { key: 'back',  label: 'Back view' },
     { key: 'left',  label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
+  ],
+  'P05': [
+    { key: 'front',  label: 'Front view' },
+    { key: 'back',   label: 'Back view' },
+    { key: 'left',   label: 'Left side view' },
+    { key: 'right',  label: 'Right side view' },
+    { key: 'detail', label: 'Detail view' }
   ]
 };

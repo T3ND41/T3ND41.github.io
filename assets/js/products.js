@@ -40,8 +40,8 @@ window.HANEKOM_PRODUCTS = [
     tag:'Specialist workwear', spec:'Model / options: confirm on quote', img:'P02' },
 
   /* ---- Hi-vis & outerwear ---- */
-  { code:'P06', name:'Reflective Vest', variant:'Assorted Colours', cat:'hivis', brand:'Hanekom',
-    desc:'Cost-effective visibility layer in assorted colours for visitors, crews and general site identification.',
+  { code:'P06', name:'Hi Vis Orange/Navy 2 Tone Executive Vest', variant:'', cat:'hivis', brand:'LEO Workwear',
+    desc:'Zip-front two-tone executive hi-vis vest in fluorescent orange and navy with silver reflective bands, a clear chest ID badge window and utility pockets.',
     tag:'High visibility', spec:'Model / options: confirm on quote', img:'P06' },
   { code:'P05', name:'Impression Hi-Viz Lime Reflective Vest', variant:'', cat:'hivis', brand:'Impression',
     desc:'Zip-front hi-viz lime vest with silver reflective shoulder and waist bands and a clear chest ID badge holder.',
@@ -278,7 +278,7 @@ window.HANEKOM_OPTION_SETS = {
   };
   var byCode = {
     P01: ['garment', 'suitColour'],   // "All Colours" in the catalogue
-    P06: ['vest', 'vestColour'],      // "Assorted Colours" in the catalogue
+    P06: ['vest'],                    // named orange/navy colourway — size only
     P05: ['vest'],                    // already a named colour — size only
     P07: ['garment'],                 // jacket, not a vest
     'Hi-Viz Vulkan 2-Tone': ['garment'],
@@ -328,6 +328,13 @@ window.HANEKOM_VIEWS = {
     { key: 'right', label: 'Right side view' }
   ],
   'P05': [
+    { key: 'front',  label: 'Front view' },
+    { key: 'back',   label: 'Back view' },
+    { key: 'left',   label: 'Left side view' },
+    { key: 'right',  label: 'Right side view' },
+    { key: 'detail', label: 'Detail view' }
+  ],
+  'P06': [
     { key: 'front',  label: 'Front view' },
     { key: 'back',   label: 'Back view' },
     { key: 'left',   label: 'Left side view' },

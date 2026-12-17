@@ -46,8 +46,8 @@ window.HANEKOM_PRODUCTS = [
   { code:'P05', name:'Impression Hi-Viz Lime Reflective Vest', variant:'', cat:'hivis', brand:'Impression',
     desc:'Zip-front hi-viz lime vest with silver reflective shoulder and waist bands and a clear chest ID badge holder.',
     tag:'High visibility', spec:'Model / options: confirm on quote', img:'P05' },
-  { code:'P07', name:'WATT Winter Jacket', variant:'', cat:'hivis', brand:'WATT',
-    desc:'Insulated outer layer for colder shifts, early starts and exposed outdoor work.',
+  { code:'P07', name:'WATT Hi Vis Orange Bunny Jacket', variant:'', cat:'hivis', brand:'WATT',
+    desc:'Padded orange hi-vis bunny jacket with silver reflective bands, black knit collar, cuffs and hem for cold shifts and exposed outdoor work.',
     tag:'Cold-weather layer', spec:'Model / options: confirm on quote', img:'P07' },
 
   /* ---- Hand protection ---- */
@@ -338,6 +338,12 @@ window.HANEKOM_VIEWS = {
     { key: 'front',  label: 'Front view' },
     { key: 'back',   label: 'Back view' },
     { key: 'left',   label: 'Left side view' },
+    { key: 'right',  label: 'Right side view' },
+    { key: 'detail', label: 'Detail view' }
+  ],
+  'P07': [
+    { key: 'front',  label: 'Front view' },
+    { key: 'back',   label: 'Back view' },
     { key: 'right',  label: 'Right side view' },
     { key: 'detail', label: 'Detail view' }
   ]

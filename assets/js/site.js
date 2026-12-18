@@ -220,28 +220,27 @@
           (p.imgNote ? '<span class="ph-note" title="' + esc(p.imgNote) + '">' +
             (/packaging/i.test(p.imgNote) ? 'packaging shown' : 'representative image') + '</span>' : '') +
           '<picture>' +
-            '<source srcset="assets/cat/' + p.img + '-400.webp 400w, assets/cat/' + p.img + '-1200.webp 1200w" sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 250px" type="image/webp">' +
+            '<source srcset="assets/cat/' + p.img + '-400.webp 400w, assets/cat/' + p.img + '-1200.webp 1200w" sizes="(max-width: 600px) 178px, (max-width: 900px) 240px, 280px" type="image/webp">' +
             '<img src="assets/cat/' + p.img + '-400.webp" alt="' + esc(p.name) + (p.variant ? ' — ' + esc(p.variant) : '') + '" loading="lazy" decoding="async" fetchpriority="low" width="400" height="400">' +
-          '</picture></div>' +
-        '<div class="pb">' +
-          '<span class="tag">' + esc(p.tag) + '</span>' +
-          '<h3><a href="' + p.url + '">' + esc(p.name) + '</a></h3>' +
-          (p.variant ? '<p class="var">' + esc(p.variant) +
-            (/colour|color/i.test(p.variant) ? ' <span class="var-note" title="One representative colour shown; confirm colours on quote">representative photo</span>' : '') +
-            '</p>' : '') +
-          '<p class="desc">' + esc(p.desc) + '</p>' +
-          '<p class="spec">' + esc(p.spec) + '</p>' +
+          '</picture>' +
+          /* quote actions live on the photo plate; body stays name + brand */
           '<div class="foot">' +
             '<span style="display:flex;gap:.4rem">' +
               '<a class="btn btn-sm btn-ghost card-wa" href="' + wa + '" target="_blank" rel="noopener" aria-label="WhatsApp about ' + esc(p.code) + '">WhatsApp</a>' +
               '<button type="button" class="add-btn' + (inBasket ? ' added' : '') + '" data-add="' + esc(p.code) + '">' +
-                (inBasket ? 'Edit selection' : 'Add to quotation') + '</button>' +
+                (inBasket ? 'Edit selection' : 'Add to quote') + '</button>' +
             '</span>' +
           '</div>' +
+        '</div>' +
+        '<div class="pb">' +
+          '<span class="tag">' + esc(p.tag) + '</span>' +
+          '<h3><a href="' + p.url + '">' + esc(p.name) + '</a></h3>' +
+          '<p class="brand">' + esc(p.brand) + '</p>' +
         '</div>' +
       '</article>';
   }
   window.hanekomCard = card;
+
 
   /* Public catalogue policy: prices are supplied only on a written quotation.
      This also cleans legacy pre-rendered cards and shared footers on every page. */
@@ -633,7 +632,7 @@
         if (code && b.dataset.add !== code) return;
         var added = !!api.line(b.dataset.add);
         b.classList.toggle('added', added);
-        b.textContent = added ? 'Edit selection' : 'Add to quotation';
+        b.textContent = added ? 'Edit selection' : 'Add to quote';
       });
     }
 
@@ -1118,8 +1117,13 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        en.target.classList.add('in');
-        io.unobserve(en.target);
+        var el = en.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        // the stagger delay exists only for the arrival animation; clear it
+        // once it has served its purpose (delay + .55s transition < 900ms)
+        // so later transitions — e.g. the card hover lift — respond instantly
+        setTimeout(function () { el.style.transitionDelay = ''; }, 900);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: .04 });
 

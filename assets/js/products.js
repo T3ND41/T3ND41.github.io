@@ -51,10 +51,10 @@ window.HANEKOM_PRODUCTS = [
     tag:'Cold-weather layer', spec:'Model / options: confirm on quote', img:'P07' },
 
   /* ---- Hand protection ---- */
-  { code:'C03', name:'GLO 300 Flexnite Grip Glove', variant:'Nitrile', cat:'hand', brand:'GLO',
-    desc:'Nitrile-coated grip glove for general handling where abrasion resistance, dexterity and secure grip are important.',
-    tag:'Nitrile-coated glove', spec:'Model / options: confirm on quote', img:'C03' },
-    { code:'C04', name:'GLO 305 Flexinite Cut SP Glove', variant:'Sandy nitrile palm, cut-resistant knit liner', cat:'hand', brand:'HSE Solutions',
+  { code:'C03', name:'GLO 300 Flexinite Grip Glove', variant:'Foam nitrile palm, blue knitted liner', cat:'hand', brand:'HSE Solutions',
+    desc:'Foam nitrile palm-coated grip glove from the hse SOLUTIONS Flexinite range, with a blue knitted liner and ribbed knit cuff for general handling where abrasion resistance, dexterity and secure grip are important. EN388-marked; confirm sizes on quotation.',
+    tag:'Nitrile-coated glove', spec:'Model GLO300-10 — EN388-marked; confirm sizes on quote', img:'C03' },
+  { code:'C04', name:'GLO 305 Flexinite Cut SP Glove', variant:'Sandy nitrile palm, cut-resistant knit liner', cat:'hand', brand:'HSE Solutions',
     desc:'Sandy nitrile palm-coated cut-resistant glove from the hse SOLUTIONS Flexinite range, with a blue knitted liner and ribbed knit cuff for handling sharp-edged materials while keeping a secure grip. EN388-marked; confirm cut level and sizes on quotation.',
     tag:'Cut-resistant glove', spec:'Model GLOMSP-10 — EN388-marked; confirm cut level and sizes on quote', img:'C04' },
   { code:'P10', name:'Welding Glove Double Palm', variant:'', cat:'hand', brand:'Hanekom',
@@ -306,25 +306,25 @@ window.HANEKOM_VIEWS = {
   'P01': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },
-    { key: 'left',  label: 'Left side view' },
+    { key: 'left', label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
   ],
   'P02': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },
-    { key: 'left',  label: 'Left side view' },
+    { key: 'left', label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
   ],
   'P03': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },
-    { key: 'left',  label: 'Left side view' },
+    { key: 'left', label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
   ],
   'P04': [
     { key: 'front', label: 'Front view' },
     { key: 'back',  label: 'Back view' },
-    { key: 'left',  label: 'Left side view' },
+    { key: 'left', label: 'Left side view' },
     { key: 'right', label: 'Right side view' }
   ],
   'P05': [
@@ -356,12 +356,19 @@ window.HANEKOM_VIEWS = {
   'EXP-JAVLIN-HIVIZ': [
     { key: 'front',  label: 'Front view' },
     { key: 'back',   label: 'Back view' },
-    { key: 'left',  label: 'Left side view' },
+    { key: 'left', label: 'Left side view' },
     { key: 'detail', label: 'Detail view' }
+  ],
+  'C03': [
+    { key: 'back',   label: 'Back view' },
+    { key: 'palm',   label: 'Palm view' },
+    { key: 'pair',   label: 'Pair view' },
+    { key: 'detail', label: 'Coating detail' }
   ],
   'C04': [
     { key: 'front',  label: 'Palm view' },
     { key: 'back',   label: 'Back view' },
+    { key: 'pair',   label: 'Pair view' },
     { key: 'detail', label: 'Coating detail' }
   ]
 };

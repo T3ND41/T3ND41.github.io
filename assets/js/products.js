@@ -54,9 +54,9 @@ window.HANEKOM_PRODUCTS = [
   { code:'C03', name:'GLO 300 Flexnite Grip Glove', variant:'Nitrile', cat:'hand', brand:'GLO',
     desc:'Nitrile-coated grip glove for general handling where abrasion resistance, dexterity and secure grip are important.',
     tag:'Nitrile-coated glove', spec:'Model / options: confirm on quote', img:'C03' },
-  { code:'C04', name:'GLO 305 Cut Resistant Glove', variant:'13 Gauge Alkimos Cut 5 liner, nitrile coating', cat:'hand', brand:'GLO',
-    desc:'Cut level 5 liner with nitrile coating for sharp-edged material handling while maintaining practical grip.',
-    tag:'Cut-resistant glove', spec:'Model / options: confirm on quote', img:'C04' },
+    { code:'C04', name:'GLO 305 Flexinite Cut SP Glove', variant:'Sandy nitrile palm, cut-resistant knit liner', cat:'hand', brand:'HSE Solutions',
+    desc:'Sandy nitrile palm-coated cut-resistant glove from the hse SOLUTIONS Flexinite range, with a blue knitted liner and ribbed knit cuff for handling sharp-edged materials while keeping a secure grip. EN388-marked; confirm cut level and sizes on quotation.',
+    tag:'Cut-resistant glove', spec:'Model GLOMSP-10 — EN388-marked; confirm cut level and sizes on quote', img:'C04' },
   { code:'P10', name:'Welding Glove Double Palm', variant:'', cat:'hand', brand:'Hanekom',
     desc:'Reinforced double-palm welding glove for improved durability and hand protection during hot-work handling.',
     tag:'Hand protection', spec:'Model / options: confirm on quote', img:'P10' },
@@ -356,7 +356,12 @@ window.HANEKOM_VIEWS = {
   'EXP-JAVLIN-HIVIZ': [
     { key: 'front',  label: 'Front view' },
     { key: 'back',   label: 'Back view' },
-    { key: 'left',   label: 'Left side view' },
+    { key: 'left',  label: 'Left side view' },
     { key: 'detail', label: 'Detail view' }
+  ],
+  'C04': [
+    { key: 'front',  label: 'Palm view' },
+    { key: 'back',   label: 'Back view' },
+    { key: 'detail', label: 'Coating detail' }
   ]
 };

@@ -57,9 +57,9 @@ window.HANEKOM_PRODUCTS = [
   { code:'C04', name:'GLO 305 Flexinite Cut SP Glove', variant:'Sandy nitrile palm, cut-resistant knit liner', cat:'hand', brand:'HSE Solutions',
     desc:'Sandy nitrile palm-coated cut-resistant glove from the hse SOLUTIONS Flexinite range, with a blue knitted liner and ribbed knit cuff for handling sharp-edged materials while keeping a secure grip. EN388-marked; confirm cut level and sizes on quotation.',
     tag:'Cut-resistant glove', spec:'Model GLOMSP-10 — EN388-marked; confirm cut level and sizes on quote', img:'C04' },
-  { code:'P10', name:'Welding Glove Double Palm', variant:'', cat:'hand', brand:'Hanekom',
-    desc:'Reinforced double-palm welding glove for improved durability and hand protection during hot-work handling.',
-    tag:'Hand protection', spec:'Model / options: confirm on quote', img:'P10' },
+  { code:'P10', name:'Double Palm Flame Retardant Welding Gloves', variant:'', cat:'hand', brand:'Hanekom',
+    desc:'Flame-retardant split-leather welding gloves in red with contrast black stitching, built with a reinforced double palm for hot-work handling. The extended gauntlet-style cuff shields the wrist and forearm from sparks and radiant heat. EN 388 and EN 407 markings and a size tag are printed on the cuff; size 10.5 pictured. Confirm ratings, lining and sizes on quotation.',
+    tag:'Hand protection', spec:'Split leather, reinforced double palm; EN 388 / EN 407 marked; size 10.5 shown; confirm sizes on quote', img:'P10' },
 
   /* ---- Respiratory ---- */
   { code:'C01', name:'Karam Disposable Dust Mask', variant:'', cat:'respiratory', brand:'KARAM',
@@ -377,5 +377,11 @@ window.HANEKOM_VIEWS = {
     { key: 'back',   label: 'Back view' },
     { key: 'detail', label: 'Marking detail' },
     { key: 'cuff',   label: 'Cuff detail' }
+  ],
+  'P10': [
+    { key: 'front',  label: 'Double palm view' },
+    { key: 'pair',   label: 'Pair view' },
+    { key: 'detail', label: 'Side profile' },
+    { key: 'flat',   label: 'Flat lay' }
   ]
 };
